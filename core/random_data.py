@@ -12,7 +12,7 @@ Usage:
 """
 import random
 import uuid
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 
 def _short_id() -> str:
@@ -120,6 +120,22 @@ def future_date(years: int = 2) -> str:
     """Return a date in the future (YYYY-MM-DD)."""
     d = date.today() + timedelta(days=years * 365 + random.randint(0, 30))
     return d.isoformat()
+
+
+def future_datetime(days: int = 1) -> str:
+    """
+    Return a future datetime string (YYYY-MM-DDTHH:MM:SS).
+    Use increasing day offsets to guarantee ordering:
+        start = future_datetime(days=1)
+        end   = future_datetime(days=2)
+    """
+    dt = datetime.now() + timedelta(
+        days=days,
+        hours=random.randint(6, 20),
+        minutes=random.randint(0, 59),
+        seconds=random.randint(0, 59),
+    )
+    return dt.strftime("%Y-%m-%dT%H:%M:%S")
 
 
 # ── Credit Card (test values only) ────────────────────────────────────────────

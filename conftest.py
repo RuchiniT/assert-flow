@@ -40,6 +40,7 @@ class Clients(NamedTuple):
     location:        httpx.AsyncClient
     lookup:          httpx.AsyncClient
     vehicle_catalog: httpx.AsyncClient
+    rate:            httpx.AsyncClient
 
 
 @pytest_asyncio.fixture(scope="session")
@@ -60,6 +61,7 @@ async def clients(auth_token: str) -> Clients:
         location        =build_client(cfg.location_url,        auth_token),
         lookup          =build_client(cfg.lookup_url,          auth_token),
         vehicle_catalog =build_client(cfg.vehicle_catalog_url, auth_token),
+        rate            =build_client(cfg.rate_url,            auth_token),
     )
 
 

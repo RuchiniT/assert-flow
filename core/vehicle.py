@@ -1,11 +1,18 @@
 """
-Common helpers for fetching vehicle reference data from the catalog service.
+Common helpers for fetching vehicle data.
 
-All three methods pick a random item from the live catalog so tests use
-real makes/models/types that exist in the system.
+    get_vehicle()          — fetch a single vehicle by ID from the asset service
+    get_random_make()      — pick a random make from the catalog
+    get_random_model()     — pick a random model for a given make from the catalog
+    get_random_vehicle_type() — pick a random vehicle type from the catalog
 
 Usage:
-    from core.vehicle import get_random_make, get_random_model, get_random_vehicle_type
+    from core.vehicle import get_vehicle, get_random_make, get_random_model, get_random_vehicle_type
+
+    vehicle = await get_vehicle(clients.asset, vehicle_id)
+    vehicle["fuelType"]       # "Gasoline-Regular"
+    vehicle["odometer"]       # 15000
+    vehicle["fuelLevel"]      # "Full"
 
     make_id, make_name           = await get_random_make(clients.vehicle_catalog)
     model_id, model_name         = await get_random_model(clients.vehicle_catalog, make_id)
@@ -15,11 +22,20 @@ Note: Always call get_random_make() before get_random_model() — the model
 list depends on the make.
 """
 import random
-from typing import Tuple
+from typing import Any, Tuple
 
 import httpx
 
+from core.api import get_one
 from core.config import get_settings
+
+
+async def get_vehicle(client: httpx.AsyncClient, asset_id: int) -> dict[str, Any]:
+    """
+    Fetch full vehicle details by ID from the asset service.
+    Returns the complete response object — use any fields you need.
+    """
+    return await get_one(client, f'/vehicles/{asset_id}')
 
 
 async def get_random_make(client: httpx.AsyncClient) -> Tuple[int, str]:

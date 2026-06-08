@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     location_url: str
     lookup_url: str
     vehicle_catalog_url: str
+    rate_url: str
 
     # Shared test data
     client_id: str
